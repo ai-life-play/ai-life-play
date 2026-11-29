@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifePlay 构想深度研究 · 要点提炼</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --panel:#121829; --panel2:#171f36; --line:#253052;
+    --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --info:#60a5fa; --accent:#a78bfa;
+    --tx:#e5ecf8; --tx2:#93a1c0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--tx);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;padding:32px 20px 60px}
+  .wrap{max-width:960px;margin:0 auto}
+  header{text-align:center;padding:28px 0 20px;border-bottom:1px solid var(--line);position:relative}
+  header::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 140px at 50% 0%,rgba(167,139,250,.16),transparent);pointer-events:none}
+  h1{font-size:26px;letter-spacing:1px}
+  h1 .lp{color:var(--accent);font-weight:700}
+  .sub{color:var(--tx2);font-size:14px;margin-top:8px}
+  .hud{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--tx2)}
+  .chip b{color:var(--accent);font-weight:600}
+  section{margin-top:30px}
+  h2{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"▸";color:var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;margin-bottom:8px;font-weight:600;letter-spacing:.5px}
+  .pill.ok{background:rgba(52,211,153,.12);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+  .pill.bad{background:rgba(248,113,113,.12);color:var(--bad);border:1px solid rgba(248,113,113,.35)}
+  .pill.info{background:rgba(96,165,250,.12);color:var(--info);border:1px solid rgba(96,165,250,.35)}
+  .pill.warn{background:rgba(251,191,36,.12);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+  .pill.acc{background:rgba(167,139,250,.12);color:var(--accent);border:1px solid rgba(167,139,250,.35)}
+  ul{list-style:none}
+  li{padding:7px 0 7px 22px;position:relative;border-top:1px dashed rgba(37,48,82,.6)}
+  li:first-child{border-top:none}
+  li::before{content:"◆";position:absolute;left:2px;top:9px;font-size:9px;color:var(--tx2)}
+  li.ok::before{color:var(--ok)} li.bad::before{color:var(--bad)} li.info::before{color:var(--info)} li.warn::before{color:var(--warn)}
+  b{font-weight:600;color:#fff}
+  .num{font-family:ui-monospace,monospace;color:var(--warn);font-weight:700}
+  .src{color:var(--tx2);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--accent);font-weight:600;white-space:nowrap}
+  td{color:var(--tx)}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .step{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+  .step.hot{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
+  .arrow{color:var(--tx2);font-size:14px}
+  .verdict{background:linear-gradient(135deg,rgba(167,139,250,.1),rgba(96,165,250,.08));border:1px solid rgba(167,139,250,.4);border-radius:12px;padding:18px 20px;font-size:14.5px}
+  .verdict b{color:var(--accent)}
+  footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--tx2);font-size:13px;text-align:center}
+  a{color:var(--info);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>游戏人生 <span class="lp">LifePlay</span> 构想深度研究</h1>
+  <div class="sub">以游戏为切入点，让用户像玩游戏一样指挥 AI agent 处理生活与工作 · 2026-11-29</div>
+  <div class="hud">
+    <span class="chip">六方向联网调研 · <b>逐条带来源</b></span>
+    <span class="chip">批评 <b>8 条</b></span>
+    <span class="chip">证据支持 <b>4 条</b></span>
+    <span class="chip">修正方案 <b>5 项</b></span>
+  </div>
+</header>
+
+<section>
+  <h2>游戏性三支柱（原构想）</h2>
+  <div class="grid">
+    <div class="card"><span class="pill acc">① 操作体验</span><div>游戏画面 / 沉浸式 UI</div></div>
+    <div class="card"><span class="pill acc">② 积分激励</span><div>虚拟社区积分奖励</div></div>
+    <div class="card"><span class="pill acc">③ 社区互动</span><div>从游戏切入人工智能人生社区</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>调研中被证据支持的假设</h2>
+  <div class="card">
+    <ul>
+      <li class="ok"><b>社区互动证据最强</b>：Strava 俱乐部近 4 倍增至 <span class="num">100 万</span>个；MMO 研究显示公会留存效应强于好友系统</li>
+      <li class="ok"><b>"把监督 agent 做成游戏"与技术现实吻合</b>：Operator 操作失败率 <span class="num">62%</span>——agent 不可靠恰恰意味着"人必须检查"，检查环节游戏化是顺势而为</li>
+      <li class="ok"><b>习惯机制可复用</b>：Duolingo 次日留存 <span class="num">12%→55%</span>，streak 是核心</li>
+      <li class="ok"><b>重度用户付费意愿真实</b>：top 1% 月均 <span class="num">$903</span>，占总消费 19.5%（a16z）</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>批评：8 条不合理之处（按严重度排序）</h2>
+  <div class="card">
+    <ul>
+      <li class="bad"><b>1. 动机被积分劫持</b>——处理生活工作的目标是"做成事"，游戏化后最优策略变成"刷任务赚分"。Deci 元分析（128 实验）证明有形奖励侵蚀内在动机（<span class="num">d≈−0.4</span>）；游戏设计界称其为 pointsification</li>
+      <li class="bad"><b>2. 失败成本与"读档文化"不兼容（最大设计缺口）</b>——游戏可重来，真实邮件/支付不可回滚；prompt injection"永远无法完全解决"（OpenAI 官方承认）+ 已有删 200+ 封邮件的真实事故。原构想没写"失败怎么办"</li>
+      <li class="bad"><b>3. 积分激励两难且无红线</b>——挂真钱必崩（Axie 代币跌 <span class="num">99.8%</span>、StepN 两个月跌 <span class="num">98%</span>）；不挂钱天花板低（Habitica 十余年仅 <span class="num">$5M</span>/年）。"积分永不变现"必须白纸黑字</li>
+      <li class="bad"><b>4. 游戏画面与办事效率目标相反</b>——效率用户要快，游戏玩家要慢节奏沉浸；折中产物是"又慢又花哨的效率工具"，恰逢 AI 应用年流失 <span class="num">79%</span> 的大背景</li>
+      <li class="warn"><b>5. 社区互动两条暗雷</b>——排行榜把生活变 KPI 竞赛（Duolingo 玩家刷 XP 成瘾）；用户↔AI 情感依附是定时炸弹：Replika 产品变更引发心理危机 + <span class="num">€5.6M</span> 罚款，Soulmate 关停仅提前 1 周通知</li>
+      <li class="warn"><b>6. "Token蝗虫"商业模式引用方向危险</b>——它证明的是"成本必须前置设计"（C.AI 自研模型降本 33 倍才活下来），不是"消耗越大越好"；伴侣类年收入仅 <span class="num">$120M</span>，盘子极小</li>
+      <li class="warn"><b>7. 全生活账号接入 = 攻击面最大化</b>——邮件里隐藏文本即可注入劫持 agent（Gemini 0DIN 实证）；第三方技能 <span class="num">26%</span> 含漏洞。原构想无权限分级、无审计、无最小化原则</li>
+      <li class="warn"><b>8. 责任归属缺失</b>——AI agent 弄坏生产系统已有 <span class="num">33+</span> 起公开案例；重大不可逆操作的审批不能像游戏按钮一样轻，需要"轻游戏重审批"的双层交互</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>增补研究：延迟反馈前置（三类生活场景）</h2>
+  <div class="card">
+    <span class="pill acc">核心洞察</span>
+    <p style="margin-top:6px">生活工作中<b>更多事情并不能及时得到反馈</b>（健身数周见效、理财数月验证、技能积累以年计）——而游戏相对现实的本质优势就是<b>反馈密度</b>：游戏化的核心价值正是把延迟反馈前置。Duolingo streak（学会语言→每日打卡）与蚂蚁森林（低碳环保→能量秒级累积，8 年 5.48 亿棵树）的成功皆源于此。二者共同点：游戏分只记录过程，真实结果独立呈现，永不互换。</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="pill ok">场景 A · 习惯养成/兴趣/技能（天~月）</span>
+      <ul style="margin-top:6px">
+        <li class="ok">agent = 任务发放官：大目标拆每日任务 + 每日战报</li>
+        <li class="ok">streak + 成就树 + 技能树成长面板</li>
+        <li class="warn">agent 做<b>质量验收</b>防"为打卡而打卡"（对冲 pointsification）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill ok">场景 B · 资料整理/规律总结/商业方案（周~月）</span>
+      <ul style="margin-top:6px">
+        <li class="ok">agent = 研究助手 + 执行者，用户管关键决策与审批</li>
+        <li class="ok">任务工单 → 阶段 Boss 战 → 战利品结算（交付物+积分）</li>
+        <li class="ok">直接走七段安全管线（工单→dry-run→审批→留证→验收）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="pill bad">场景 C · 投资理财（月~年，最高风险）</span>
+      <ul style="margin-top:6px">
+        <li class="info">用户给的顺序即设计：先学习关卡 → 攻略式计划 → 执行总结</li>
+        <li class="ok">模拟盘先行；真实资金阶段 agent 仅记录/提醒/纪律守护</li>
+        <li class="bad">红线：agent <b>绝不代客交易</b>、不提供投资建议、收益率不计分（防博积分）、真实损失与积分完全隔离</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <span class="pill info">统一机制：反馈分层（五层）</span>
+    <div class="flow" style="margin-top:10px">
+      <span class="step">即时层 · 秒</span><span class="arrow">→</span>
+      <span class="step">日层 · 战报/streak</span><span class="arrow">→</span>
+      <span class="step">周层 · 质量分结算</span><span class="arrow">→</span>
+      <span class="step">里程碑层 · 成长报告</span><span class="arrow">→</span>
+      <span class="step hot">现实层 · 独立追踪 · 永不与游戏分互换</span>
+    </div>
+    <p class="src" style="margin-top:8px">核心原则：游戏分记录"过程质量"，真实结果只做镜像展示——既前置反馈，又不让游戏分绑架真实目标（防表演健康、博收益）</p>
+  </div>
+</section>
+
+<section>
+  <h2>修正后的构想</h2>
+  <div class="card">
+    <span class="pill info">定位收窄</span>
+    <p style="margin-top:6px">从"游戏人生操作系统"收窄为 <b>"游戏化的 agent 监督与协作平台"</b>——游戏是外壳与激励层，内核是可靠工作流。第一性原则：<b>游戏化永远不能降低办事的正确性与可追溯性</b>。</p>
+  </div>
+  <div class="card">
+    <span class="pill info">三支柱落地</span>
+    <table>
+      <tr><th style="width:80px">支柱</th><th>修正方案</th><th style="width:220px">证据依据</th></tr>
+      <tr><td>① 操作体验</td><td>"指挥室"可视化：任务地图、agent 状态卡片、战报流水；敏感操作做成 <b>Boss 战</b>界面（必须人手确认）</td><td>Operator 失败率；效率 vs 沉浸冲突</td></tr>
+      <tr><td>② 积分激励</td><td>成就解锁制（非排行榜）；streak 只用于"每日看战报"；<b>积分永不变现</b>；里程碑兑换真实公益；按"验收质量分"结算防刷</td><td>Deci 元分析；Axie/StepN 崩盘；蚂蚁森林 8 年 5.48 亿棵树正例</td></tr>
+      <tr><td>③ 社区互动</td><td>协作优先：公会共同项目、战报攻略分享、互助审批团；<b>严禁用户↔AI 情感依附</b></td><td>Strava/MMO 公会正例；Replika/Soulmate 灾难</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <span class="pill info">安全底座（复用已验证机制）</span>
+    <div class="flow">
+      <span class="step">任务工单</span><span class="arrow">→</span>
+      <span class="step">agent 计划</span><span class="arrow">→</span>
+      <span class="step">模拟预演 dry-run</span><span class="arrow">→</span>
+      <span class="step hot">审批门（敏感操作强制人审）</span><span class="arrow">→</span>
+      <span class="step">执行 + 审计留证</span><span class="arrow">→</span>
+      <span class="step">验收结算</span><span class="arrow">→</span>
+      <span class="step">失败可回滚</span>
+    </div>
+    <p class="src" style="margin-top:8px">模式来源：opengame simulate/409 门禁/截图留证 + Studios 写授权三级制/story-done 验收（见 docs/ref-projs/ 分析）</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="pill warn">MVP 收窄</span><div style="font-size:13px">第一垂直选<b>开发者工作流</b>（GitHub+邮件+issue/PR）：代码域是 agent 唯一规模化成功领域（成功率 76%），且可直接复用本仓库 opengame 底座改造</div></div>
+    <div class="card"><span class="pill warn">商业模式前置</span><div style="font-size:13px">额度制 + 订阅 + 按量混合；BYOK 开源核心；免费层只覆盖轻量演示；反刷分机制与成就系统同设计</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="verdict">
+    <b>结论：</b>这个产品的成败不取决于游戏化做得多像游戏，而取决于<b>"监督与审批"这件事本身被设计得多可靠、多有趣</b>。把安全做成核心游戏循环（Boss 战式审批、留证式验收、协作式社区），是把"生活事务游戏化"从伪命题变成真命题的唯一路径。
+  </div>
+</section>
+
+<footer>
+  详细研究：<a href="01-research-life-play.md">01-research-life-play.md</a> · 调研底稿：.agents-temp/ref-analysis/life-play-research.md（每条事实带来源 URL，区分事实/观点） · 数据截至 2026-11-29
+</footer>
+
+</div>
+</body>
+</html>
