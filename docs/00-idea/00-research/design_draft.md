@@ -4,6 +4,7 @@
 * **Status:** Draft
 * **Date:** 2026-11-29
 * **来源**：[concepts_brief.md](./concepts_brief.md)（v2，EGM Goldfish 七透镜评审后定稿）
+* **命名说明（2026-12-06 补注）**：本稿为历史起草记录，正文中的 `lifepay`（模块名、目录名）系 `lifeplay` 的笔误，正文保持原样；正式设计见 [lifeplay-design.md](../../01-scheme/lifeplay-design.md)
 
 --------------------------------------------------------------------------------
 

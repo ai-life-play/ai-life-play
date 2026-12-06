@@ -1,12 +1,12 @@
 # LifePlay 设计文档评审汇总报告（consolidated_review_report.md）
 
-> **✅ 修订状态（2026-11-30）**：用户已裁决 B1（对冲包显式 descope 后移阶段 2，brief D1 已修订）与 B2（1a 不接入 opengame）。四 Blocker 与全部 Major/Nit 已按本报告完成修订：brief 与 lifepay-design.md 已更新（含术语分级、event_id 派生规则、LLM 接入层 llm.ts、node:sqlite 写死、REST 端点表、分阶段实施序、Risks 章节、验收无状态化、G2/异化监测操作化、全 17 文件说明）。
+> **✅ 修订状态（2026-11-30）**：用户已裁决 B1（对冲包显式 descope 后移阶段 2，brief D1 已修订）与 B2（1a 不接入 opengame）。四 Blocker 与全部 Major/Nit 已按本报告完成修订：brief 与 lifeplay-design.md 已更新（含术语分级、event_id 派生规则、LLM 接入层 llm.ts、node:sqlite 写死、REST 端点表、分阶段实施序、Risks 章节、验收无状态化、G2/异化监测操作化、全 17 文件说明）。
 >
 > **✅ Stage 9 放行门复审（2026-11-30）：PASS**——12 项核销全部通过，无新增 Blocker/Major/Nit，残余仅剩文档显式跟踪的 Open Questions（Q1/Q2/Q3/Q4/Q6）。设计文档放行，可进入实施（起点 P1 数据层）。复审报告见 `.agents-temp/egm/review-lifepay/implementation_readiness_rereport.md`。
 
 
 
-- **评审对象**：[docs/01-scheme/lifepay-design.md](../01-scheme/lifepay-design.md)（313 行）
+- **评审对象**：[docs/01-scheme/lifeplay-design.md](../01-scheme/lifeplay-design.md)（313 行）
 - **评审模式**：全量五阶段（EGM Goldfish，Stage 5→6→7→8→9）
 - **日期**：2026-11-30
 - **阶段报告底稿**：`.agents-temp/egm/review-lifepay/`（zoom_out / comprehension / critic / intermediate_zoom_out / implementation_readiness 五份）
