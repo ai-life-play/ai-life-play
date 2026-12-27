@@ -2,7 +2,7 @@
 
 - 研究日期：2026-12-25
 - 输入：剪藏目录 `21-ai-play-life/11-ai-play-life-clipping` 下 6 篇文章（编号 11–16）+ 联网核验
-- 关联：[构想研究](../../00-idea/00-research/01-research-life-play.md)（机制证据与 8 条批评）· [概念简报](../../00-idea/00-research/concepts_brief.md) · [现行设计](../lifepay-design.md) · [案例拆解](case/00-index.md)（14 个案例，产品经理视角，逐篇分析痛点、解法、成功经验与失败教训）
+- 关联：[构想研究](../../00-idea/00-research/01-research-life-play.md)（机制证据与 8 条批评）· [概念简报](../../00-idea/00-research/concepts_brief.md) · [现行设计](../lifeplay-design.md) · [案例拆解](case/00-index.md)（14 个案例，产品经理视角，逐篇分析痛点、解法、成功经验与失败教训）
 - 研究问题：**哪些真实存在的生意把"游戏"当作达成其他目标的手段或入口？它们各自靠什么成立、靠什么收钱、证据有多硬？对 LifePlay 意味着什么？**
 
 **标注约定**

@@ -107,4 +107,5 @@
 - [以游戏为切入点与手段的业务场景研究](../01-research-game-as-means-scenarios.md)：场景全景、跨案例要点、与既有研究的对照
 - [构想研究](../../../00-idea/00-research/01-research-life-play.md)：机制层面的证据与 8 条批评
 - [逆向 PRD（14 份，按案例）](../../../../agents-data/prd-generator-oss/README.md)：用 Tencent-PRD-Generator 技能，依据各篇案例拆解整理；默认只写 PRD，不做页面，其中 Levla、Finch、Habitica 3 份补了原型和页面级设计
-- [现行设计](../../lifepay-design.md)
+- [案例对照研究笔记](../02-research-case-review-for-design.md)：14 个案例对现行设计的校正、四项取舍与修订建议（2026-12-27）
+- [现行设计](../../lifeplay-design.md)
