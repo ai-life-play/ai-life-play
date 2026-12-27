@@ -1,0 +1,50 @@
+{
+  "scope": "3.3",
+  "title": "3.3 派英雄出门：页面流转总览",
+  "nodes": [
+    {
+      "id": "today",
+      "screen": "today",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "adventure",
+      "screen": "adventure",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "adventure-result",
+      "screen": "adventure-result",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "hero",
+      "screen": "hero",
+      "col": 3,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "today",
+      "t": "adventure",
+      "label": "点“派英雄出门”",
+      "kind": "normal"
+    },
+    {
+      "f": "adventure",
+      "t": "adventure-result",
+      "label": "点“派英雄出门”",
+      "kind": "success"
+    },
+    {
+      "f": "adventure-result",
+      "t": "hero",
+      "label": "点“查看英雄”",
+      "kind": "normal"
+    }
+  ]
+}

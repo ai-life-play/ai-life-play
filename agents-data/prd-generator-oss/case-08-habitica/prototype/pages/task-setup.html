@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>新建任务：类型与难度 - Habitica 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：任务类型页签、难度选项与坏习惯开关。难度档位的名称和说明是示意，公开资料没有给出档位。 */
+    a.btn { text-decoration: none; }
+    .chips { display: flex; gap: 8px; }
+    .chip { flex: 1; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+    .chip.on { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-white); font-weight: var(--font-weight-semibold); }
+    .hint { margin-top: var(--spacing-md); color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-loose); }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+    .toggle { width: 48px; height: 28px; border-radius: var(--radius-full); background: var(--color-border); position: relative; flex: none; }
+    .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--color-bg-elevated); }
+  </style>
+</head>
+<body>
+  <!-- 第一次使用：用户自己定义任务，分三类并设定难度（BR-01、BR-02）；坏习惯也可以登记（BR-03）；没有手把手引导（BR-04）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="tasks.html">‹ 返回</a>
+      <span class="nav-bar__title">新建任务</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="card">
+      <div class="card__title">这件事属于哪一类</div>
+      <div class="tabs" data-tabs>
+        <div class="tabs__item" data-tab="habit">习惯</div>
+        <div class="tabs__item active" data-tab="daily">每日任务</div>
+        <div class="tabs__item" data-tab="todo">待办</div>
+      </div>
+      <p class="hint" data-panel="habit">做了可以加分，也可以把坏习惯登记进来，做了扣血。没有硬性要求。</p>
+      <p class="hint" data-panel="daily">每天都要做的事。到了新的一天还没做，会扣血。</p>
+      <p class="hint hidden" data-panel="todo">一次性的事项，做完就结束。</p>
+    </div>
+
+    <div class="card">
+      <div class="card__title">叫什么</div>
+      <input class="input" value="晨跑" aria-label="任务名称">
+    </div>
+
+    <div class="card">
+      <div class="card__title">难度</div>
+      <div class="chips">
+        <div class="chip">简单</div>
+        <div class="chip on">中等</div>
+        <div class="chip">困难</div>
+      </div>
+      <p class="hint">难度越高，完成时的奖励越多；登记为坏习惯时，做了扣的血也越多。</p>
+    </div>
+
+    <div class="card">
+      <div class="switch-row">
+        <div>
+          <div class="card__title" style="margin:0">坏习惯</div>
+          <div class="hint" style="margin-top:4px">打开后，做了这件事会扣血</div>
+        </div>
+        <div class="toggle" data-toast="已标记为坏习惯（示意）"></div>
+      </div>
+    </div>
+
+    <p class="text-secondary text-sm" style="padding:0 var(--spacing-lg);line-height:var(--line-height-loose)">这里没有手把手引导，任务由你自己定义。</p>
+    <div style="padding:var(--spacing-md) var(--spacing-lg) 0">
+      <a class="btn btn--primary" href="tasks.html">添加任务</a>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

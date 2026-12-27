@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "name": "Habitica",
+  "version": "V1.0",
+  "platform": "app",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "chapters": [
+    {
+      "id": "3.1",
+      "title": "第一次使用：定义任务和难度"
+    },
+    {
+      "id": "3.2",
+      "title": "每天使用：完成任务得经验与金币，漏做扣血"
+    },
+    {
+      "id": "3.3",
+      "title": "血尽死亡：掉装备与等级"
+    },
+    {
+      "id": "3.4",
+      "title": "组队与养成：队伍任务、公会、升级与宠物"
+    },
+    {
+      "id": "3.5",
+      "title": "订阅：个人订阅与团队计划"
+    }
+  ],
+  "screens": [
+    {
+      "id": "task-setup",
+      "name": "新建任务：类型与难度",
+      "kind": "page",
+      "chapter": "3.1",
+      "section": "3.1.3.1",
+      "url": "pages/task-setup.html",
+      "shot": "task-setup.png"
+    },
+    {
+      "id": "tasks",
+      "name": "任务列表",
+      "kind": "page",
+      "chapter": "3.2",
+      "section": "3.2.3.1",
+      "url": "pages/tasks.html",
+      "shot": "tasks.png"
+    },
+    {
+      "id": "reward",
+      "name": "完成结算弹窗",
+      "kind": "popup",
+      "chapter": "3.2",
+      "section": "3.2.3.2",
+      "url": "pages/tasks.html",
+      "actions": [
+        {
+          "click": "#btn-check-read"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "shot": "reward.png",
+      "full_page": false
+    },
+    {
+      "id": "damage",
+      "name": "新的一天：漏做扣血",
+      "kind": "state",
+      "chapter": "3.2",
+      "section": "3.2.3.3",
+      "url": "pages/tasks.html?s=damage",
+      "shot": "damage.png",
+      "full_page": false
+    },
+    {
+      "id": "death",
+      "name": "血尽死亡与后果",
+      "kind": "state",
+      "chapter": "3.3",
+      "section": "3.3.3.1",
+      "url": "pages/death.html",
+      "shot": "death.png"
+    },
+    {
+      "id": "pause",
+      "name": "暂停伤害弹窗",
+      "kind": "popup",
+      "chapter": "3.3",
+      "section": "3.3.3.2",
+      "url": "pages/tasks.html",
+      "actions": [
+        {
+          "click": "#btn-settings"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "shot": "pause.png",
+      "full_page": false
+    }
+  ],
+  "style": {
+    "name": "flat",
+    "accent": "#6133B4",
+    "source": "扁平是技能在用户未选风格时的缺省；主色取自 Habitica 官网样式表里的品牌紫，2026-12-27 取得"
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>派英雄出门 - Levla 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：三类冒险卡片（?s=默认）与冒险归来的战利品（?s=result）。数值是示意取值，不是原产品的真实数值。 */
+    a.btn { text-decoration: none; }
+    .hero-avatar { width: 56px; height: 56px; border-radius: var(--radius-full); background: var(--color-primary-bg); display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+    .name { font-weight: var(--font-weight-medium); }
+    .card.flex { display: flex; }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .sec { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xs); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .card .btn { margin-top: var(--spacing-md); }
+    .reward { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--color-border-light); }
+    .reward:last-of-type { border-bottom: 0; }
+    .reward b { color: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <!-- 派英雄出门要消耗体力（BR-08），三类冒险：钓鱼、探索、战斗（BR-10），一次最长 12 小时（BR-09）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="javascript:history.back()">‹ 返回</a>
+      <span class="nav-bar__title">派英雄出门</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <!-- 默认：选择冒险 -->
+    <div data-state-not="result">
+      <div class="card flex flex-center gap-md">
+        <div class="hero-avatar">🧙</div>
+        <div class="flex-1">
+          <div class="name">英雄在家待命</div>
+          <div class="meta">等级 3 · ⚡ 体力 18</div>
+        </div>
+      </div>
+
+      <div class="sec">今天去哪儿</div>
+
+      <div class="card">
+        <div class="flex flex-center gap-md">
+          <span style="font-size:28px">🎣</span>
+          <div class="flex-1">
+            <div class="name">钓鱼</div>
+            <div class="meta">⚡ 体力 10 · 约 2 小时</div>
+          </div>
+        </div>
+        <div class="btn btn--primary btn--sm" data-go="adventure.html?s=result">派英雄出门</div>
+      </div>
+
+      <div class="card">
+        <div class="flex flex-center gap-md">
+          <span style="font-size:28px">🧭</span>
+          <div class="flex-1">
+            <div class="name">探索</div>
+            <div class="meta">⚡ 体力 15 · 约 4 小时</div>
+          </div>
+        </div>
+        <div class="btn btn--primary btn--sm" data-go="adventure.html?s=result">派英雄出门</div>
+      </div>
+
+      <!-- 体力不够：不能开始冒险（见 3.3.5 异常处理） -->
+      <div class="card" style="opacity:0.6">
+        <div class="flex flex-center gap-md">
+          <span style="font-size:28px">⚔️</span>
+          <div class="flex-1">
+            <div class="name">战斗</div>
+            <div class="meta">⚡ 体力 20 · 约 6 小时</div>
+          </div>
+        </div>
+        <div class="btn btn--disabled btn--sm">体力不够</div>
+      </div>
+
+      <p class="text-secondary text-sm" style="padding:0 var(--spacing-lg);line-height:var(--line-height-loose)">一次冒险最长 12 小时。派出去以后可以关掉应用去忙别的，冒险不会中断。</p>
+    </div>
+
+    <!-- 冒险归来：带回成长和战利品（BR-12） -->
+    <div data-state="result">
+      <div class="card" style="text-align:center">
+        <div style="font-size:48px">🧙</div>
+        <div class="page-title" style="margin-top:8px">英雄回来了！</div>
+        <p class="text-secondary text-sm">出去探索了 4 小时，带回了这些东西。</p>
+      </div>
+
+      <div class="card">
+        <div class="card__title">战利品</div>
+        <div class="reward"><span>💰 金币</span><b>+32</b></div>
+        <div class="reward"><span>✨ 经验</span><b>+40</b></div>
+        <div class="reward"><span>🎒 旧地图</span><b>×1</b></div>
+        <div class="reward"><span>💎 碎宝石</span><b>×2</b></div>
+        <p class="text-secondary text-sm" style="margin-top:12px">战利品是随机掉落的，每次不一样。</p>
+      </div>
+
+      <div style="padding:0 var(--spacing-lg)">
+        <a class="btn btn--primary" href="hero.html">查看英雄</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

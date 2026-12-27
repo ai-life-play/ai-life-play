@@ -1,0 +1,16 @@
+{
+  "scope": "3.2",
+  "title": "3.2 页面关系总览：送小鸟出门，等它带着故事回来",
+  "nodes": [
+    { "id": "today", "screen": "today", "col": 0, "row": 0 },
+    { "id": "adventure", "screen": "adventure", "col": 1, "row": 0 },
+    { "id": "away", "screen": "away", "col": 2, "row": 0 },
+    { "id": "story", "screen": "story", "col": 3, "row": 0 }
+  ],
+  "edges": [
+    { "f": "today", "t": "adventure", "label": "点“送小鸟出门”", "kind": "normal" },
+    { "f": "adventure", "t": "away", "label": "点“出发”", "kind": "normal" },
+    { "f": "away", "t": "story", "label": "时间到了", "kind": "normal" },
+    { "f": "story", "t": "today", "label": "点“回到今天”", "kind": "back", "fs": "t", "ts": "t", "fo": 38, "to": 38, "route": "over" }
+  ]
+}

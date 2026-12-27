@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>冒险归来：故事与成长 - Finch 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：小鸟回来后的故事、成长和带回的东西。故事、阶段名称和物品都是示意内容；带故事回来与长大出自 BR-06、BR-07。 */
+    a.btn { text-decoration: none; }
+    /* 品牌主色偏浅，白字压在上面看不清：主色底上一律用深色字 */
+    .btn--primary { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+    .sky { background: var(--color-primary); color: var(--color-text-primary); text-align: center; padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg); }
+    .bird { font-size: 72px; line-height: var(--line-height-tight); }
+    .bird-name { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-top: 4px; }
+    .pill { display: inline-block; margin-top: var(--spacing-sm); padding: 4px 14px; border-radius: var(--radius-full); background: var(--color-bg-base); font-size: var(--font-size-sm); }
+    .story { margin-top: var(--spacing-sm); font-size: var(--font-size-sm); line-height: var(--line-height-loose); color: var(--color-text-primary); }
+    .stage { display: flex; align-items: center; gap: 8px; }
+    .emoji { font-size: 32px; }
+    .arrow { color: var(--color-text-tertiary); }
+    .name { font-weight: var(--font-weight-medium); }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <!-- 冒险归来：小鸟带着一个故事回来（BR-06），并长大了一点（BR-07），对应 story 与 bird_stage。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <span style="width:48px"></span>
+      <span class="nav-bar__title">小鸟回来了</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="sky">
+      <div class="bird">🐦</div>
+      <div class="bird-name">小蓝回来了</div>
+      <div class="pill">🌸 带回一朵小花</div>
+    </div>
+
+    <div class="card">
+      <div class="card__title">它遇到的事</div>
+      <p class="story">🌳 小蓝走进公园，在草地上遇到一只唱歌的麻雀。</p>
+      <p class="story">🦋 它追着一只蝴蝶跑了一圈，累了就在树下歇一会儿。</p>
+      <p class="story">🌞 回家的路上，它顺手摘了一朵小花。</p>
+    </div>
+
+    <div class="card">
+      <div class="card__title">长大了一点</div>
+      <div class="stage">
+        <span class="emoji">🐣</span>
+        <span class="arrow">→</span>
+        <span class="emoji">🐤</span>
+        <div class="flex-1" style="margin-left:12px"><div class="name">从雏鸟长成幼鸟</div><div class="meta">阶段名称是示意</div></div>
+      </div>
+    </div>
+
+    <div style="padding:0 var(--spacing-lg)">
+      <div class="btn btn--primary" data-go="today.html">回到今天</div>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

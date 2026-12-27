@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "name": "Finch",
+  "version": "V1.0",
+  "platform": "app",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "chapters": [
+    {
+      "id": "3.1",
+      "title": "写下心情、设定并完成小目标"
+    },
+    {
+      "id": "3.2",
+      "title": "小鸟带着能量出门冒险"
+    },
+    {
+      "id": "3.3",
+      "title": "装扮小鸟与布置房间"
+    },
+    {
+      "id": "3.4",
+      "title": "好友互动与桌面小组件"
+    },
+    {
+      "id": "3.5",
+      "title": "付费：Finch Plus"
+    }
+  ],
+  "screens": [
+    {
+      "id": "today",
+      "name": "今日：心情与小目标",
+      "kind": "page",
+      "chapter": "3.1",
+      "section": "3.1.3.1",
+      "url": "pages/today.html",
+      "shot": "today.png"
+    },
+    {
+      "id": "gain",
+      "name": "获得能量弹窗",
+      "kind": "popup",
+      "chapter": "3.1",
+      "section": "3.1.3.2",
+      "url": "pages/today.html",
+      "actions": [
+        {
+          "click": "#btn-check-water"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "shot": "gain.png",
+      "full_page": false
+    },
+    {
+      "id": "adventure",
+      "name": "出门冒险：选目的地",
+      "kind": "page",
+      "chapter": "3.2",
+      "section": "3.2.3.1",
+      "url": "pages/adventure.html",
+      "shot": "adventure.png"
+    },
+    {
+      "id": "away",
+      "name": "小鸟出门了",
+      "kind": "state",
+      "chapter": "3.2",
+      "section": "3.2.3.2",
+      "url": "pages/adventure.html?s=away",
+      "shot": "away.png",
+      "full_page": false
+    },
+    {
+      "id": "story",
+      "name": "冒险归来：故事与成长",
+      "kind": "state",
+      "chapter": "3.2",
+      "section": "3.2.3.3",
+      "url": "pages/story.html",
+      "shot": "story.png"
+    }
+  ],
+  "style": {
+    "name": "flat",
+    "accent": "#72CAFC",
+    "source": "扁平是技能在用户未选风格时的缺省；主色取自 Finch 官网应用清单（manifest）里声明的主题色，2026-12-27 取得"
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>送小鸟出门 - Finch 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：目的地选择、出门等待（?s=away）。目的地的名称、消耗和时长都是示意取值。 */
+    a.btn { text-decoration: none; }
+    /* 品牌主色偏浅，白字压在上面看不清：主色底上一律用深色字 */
+    .btn--primary { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+    .nav-bar__back { color: var(--color-primary-dark); }
+    .sky { background: var(--color-primary); color: var(--color-text-primary); text-align: center; padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg); }
+    .bird { font-size: 72px; line-height: var(--line-height-tight); }
+    .balloon { font-size: 36px; vertical-align: top; }
+    .bird-name { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); margin-top: 4px; }
+    .pill { display: inline-block; margin-top: var(--spacing-sm); padding: 4px 14px; border-radius: var(--radius-full); background: var(--color-bg-base); font-size: var(--font-size-sm); }
+    .pill b { font-size: var(--font-size-base); }
+    .dest { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--color-border-light); border-radius: var(--radius-md); margin-bottom: 8px; }
+    .dest:last-child { margin-bottom: 0; }
+    .dest.on { border-color: var(--color-primary-dark); background: var(--color-primary-bg); }
+    .dest.off { color: var(--color-text-tertiary); }
+    .dest.off .name { color: var(--color-text-tertiary); }
+    .emoji { font-size: 24px; width: 32px; text-align: center; flex: none; }
+    .name { font-weight: var(--font-weight-medium); }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .cost { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+    .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-light); }
+    .row:last-child { border-bottom: 0; }
+    .row span { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .note { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: var(--line-height-loose); }
+  </style>
+</head>
+<body>
+  <!-- 送小鸟出门：选目的地并消耗能量（BR-05）；出门后冒险自己进行，可以关掉应用（BR-08）；回来时带着故事（BR-06）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="today.html">‹ 返回</a>
+      <span class="nav-bar__title">出门冒险</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <!-- 默认状态：选目的地。能量不够的目的地置灰 -->
+    <div data-state-not="away">
+      <div class="sky">
+        <div class="bird">🐦</div>
+        <div class="bird-name">小蓝想出门看看</div>
+        <div class="pill">⚡ 能量 <b>10</b></div>
+      </div>
+
+      <div class="card">
+        <div class="card__title">去哪里</div>
+        <div class="dest on" data-toast="已选择：公园（示意）">
+          <span class="emoji">🌳</span>
+          <div class="flex-1"><div class="name">公园</div><div class="meta">草地和小路</div></div>
+          <span class="cost">⚡ 5</span>
+        </div>
+        <div class="dest" data-toast="已选择：河边（示意）">
+          <span class="emoji">🏞️</span>
+          <div class="flex-1"><div class="name">河边</div><div class="meta">慢慢流的水</div></div>
+          <span class="cost">⚡ 8</span>
+        </div>
+        <div class="dest off" data-toast="能量不够，先完成一件小事吧（示意）">
+          <span class="emoji">⛰️</span>
+          <div class="flex-1"><div class="name">山顶</div><div class="meta">要爬很久</div></div>
+          <span class="tag tag--red">能量不够</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="note">出门后冒险会自己进行。你可以关掉应用去做别的事，小蓝回来时会带着一个故事。</p>
+      </div>
+
+      <div style="padding:0 var(--spacing-lg)">
+        <div class="btn btn--primary" data-go="adventure.html?s=away">出发</div>
+      </div>
+    </div>
+
+    <!-- ?s=away：小鸟出门了，对应 adventure_started_at、energy_cost -->
+    <div data-state="away">
+      <div class="sky">
+        <div class="bird"><span class="balloon">🎈</span>🐦</div>
+        <div class="bird-name">小蓝出门了</div>
+        <div class="pill">⚡ 能量 <b>5</b></div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span>目的地</span><b>🌳 公园</b></div>
+        <div class="row"><span>这次消耗</span><b>⚡ 5</b></div>
+        <div class="row"><span>预计回来</span><b>2 小时后</b></div>
+      </div>
+
+      <div class="card">
+        <p class="note">冒险会自己进行，不用你守着。你可以关掉应用去做别的事，等它回来。</p>
+      </div>
+
+      <div style="padding:0 var(--spacing-lg)">
+        <div class="btn btn--primary" data-go="story.html">时间到了，接着看</div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

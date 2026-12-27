@@ -1,0 +1,57 @@
+{
+  "today": {
+    "file": "today.png",
+    "md5": "74672e5ae7d5adcb1c7b357ef8ac8eb1",
+    "bytes": 79173,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:12:19"
+  },
+  "gain": {
+    "file": "gain.png",
+    "md5": "b84807b6df1a319735d7c7cce8b6ddd1",
+    "bytes": 81735,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:12:21"
+  },
+  "adventure": {
+    "file": "adventure.png",
+    "md5": "75f27dc66ab7a6096e8040efd6ee43ae",
+    "bytes": 66872,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:12:23"
+  },
+  "away": {
+    "file": "away.png",
+    "md5": "01323595598c38cf4a049bc59b793f05",
+    "bytes": 59536,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:12:24"
+  },
+  "story": {
+    "file": "story.png",
+    "md5": "bcdceec1a75f5a5b7525561c6f368f98",
+    "bytes": 78679,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:12:25"
+  }
+}

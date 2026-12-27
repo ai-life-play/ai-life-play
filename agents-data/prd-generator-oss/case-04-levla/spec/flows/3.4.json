@@ -1,0 +1,38 @@
+{
+  "scope": "3.4",
+  "title": "3.4 养成英雄：页面流转总览",
+  "nodes": [
+    {
+      "id": "adventure-result",
+      "screen": "adventure-result",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "hero",
+      "screen": "hero",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "today",
+      "screen": "today",
+      "col": 2,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "adventure-result",
+      "t": "hero",
+      "label": "点“查看英雄”",
+      "kind": "normal"
+    },
+    {
+      "f": "hero",
+      "t": "today",
+      "label": "点底部“今天”",
+      "kind": "back"
+    }
+  ]
+}

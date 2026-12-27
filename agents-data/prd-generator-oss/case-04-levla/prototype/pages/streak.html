@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>连续记录保护 - Levla 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：连续记录清单与三种保护方式。数值是示意取值，不是原产品的真实数值。 */
+    .sec { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xs); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .list { margin: 0 var(--spacing-lg); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border-light); }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--color-border-light); }
+    .row:last-child { border-bottom: 0; }
+    .name { font-weight: var(--font-weight-medium); }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .acts { margin-left: auto; }
+    .card .btn { margin-top: var(--spacing-md); }
+    .bar { height: 8px; border-radius: var(--radius-full); background: var(--color-primary-bg); overflow: hidden; margin-top: var(--spacing-md); }
+    .bar i { display: block; height: 100%; background: var(--color-primary); }
+  </style>
+</head>
+<body>
+  <!-- 连续记录的两种保护方式：连续记录冻结（BR-22）、暂停连续记录（BR-23），以及誓约（BR-24）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="today.html">‹ 返回</a>
+      <span class="nav-bar__title">连续记录</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="card">
+      <p class="text-sm" style="line-height:var(--line-height-loose)">漏做不会扣体力、金币或装备，只中断这一项习惯自己的连续记录。想保住连续记录，有下面几种办法。</p>
+    </div>
+
+    <div class="sec">每项习惯的连续记录</div>
+    <div class="list">
+      <div class="row">
+        <div class="flex-1">
+          <div class="name">🔥 12 天 · 晨跑</div>
+          <div class="meta">周一到周五</div>
+        </div>
+        <span class="tag tag--primary acts">冻结已装备</span>
+      </div>
+      <div class="row">
+        <div class="flex-1">
+          <div class="name">🔥 21 天 · 冥想 10 分钟</div>
+          <div class="meta">每天</div>
+        </div>
+        <span class="tag tag--primary acts">冻结已装备</span>
+      </div>
+      <div class="row">
+        <div class="flex-1">
+          <div class="name">🔥 5 天 · 读 20 分钟书</div>
+          <div class="meta">每天</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex flex-between flex-center">
+        <div class="card__title" style="margin:0">🧊 连续记录冻结</div>
+        <span class="tag tag--primary">已装备 2 张</span>
+      </div>
+      <p class="text-secondary text-sm" style="margin-top:8px">装备后，一整天没有做事会自动消耗一张，这一天的连续记录保留。</p>
+      <div class="btn btn--secondary btn--sm" data-toast="已装备 1 张冻结（示意）">装备一张</div>
+    </div>
+
+    <div class="card">
+      <div class="flex flex-between flex-center">
+        <div class="card__title" style="margin:0">⏸ 暂停连续记录</div>
+        <span class="tag">今年已用 4 天</span>
+      </div>
+      <p class="text-secondary text-sm" style="margin-top:8px">每年累计最多 30 天。</p>
+      <div class="bar"><i style="width:13%"></i></div>
+      <div class="btn btn--secondary btn--sm" data-toast="已暂停 1 天，今年还剩 26 天（示意）">暂停一天</div>
+    </div>
+
+    <div class="card">
+      <div class="flex flex-between flex-center">
+        <div class="card__title" style="margin:0">🤝 誓约</div>
+        <span class="tag">免费档限 1 个</span>
+      </div>
+      <p class="text-secondary text-sm" style="margin-top:8px">和朋友各守一个习惯，共享一条连续记录。任何一方漏做，就从头发起。</p>
+      <div class="btn btn--secondary btn--sm" data-toast="发起誓约：邀请朋友（示意）">发起誓约</div>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

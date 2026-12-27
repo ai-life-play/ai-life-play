@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "刘晓艳行动",
+  "version": "V1.0",
+  "platform": "app",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "chapters": [],
+  "screens": []
+}

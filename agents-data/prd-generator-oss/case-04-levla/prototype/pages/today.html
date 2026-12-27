@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>今日：习惯与待办 - Levla 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：顶部资源条、条目列表、完成结算弹窗。数值是示意取值，不是原产品的真实数值。 */
+    a { text-decoration: none; color: inherit; }
+    .res-bar { background: var(--color-primary); color: var(--color-text-white); padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg); }
+    .res-bar .top { display: flex; align-items: center; gap: var(--spacing-md); }
+    .hero-avatar { width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-primary-light); display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+    .xp { flex: 1; }
+    .bar { height: 8px; border-radius: var(--radius-full); background: var(--color-primary-bg); overflow: hidden; margin-top: 6px; }
+    .bar i { display: block; height: 100%; background: var(--color-gold); }
+    .pockets { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-md); }
+    .pockets b { font-size: var(--font-size-lg); }
+    .sec { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xs); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .list { margin: 0 var(--spacing-lg); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border-light); }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--color-border-light); }
+    .row:last-child { border-bottom: 0; }
+    .chk { width: 28px; height: 28px; border-radius: var(--radius-full); border: 2px solid var(--color-border); flex: none; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--color-text-white); }
+    .row.done .chk { background: var(--color-success); border-color: var(--color-success); }
+    .row.done .name { text-decoration: line-through; color: var(--color-text-tertiary); }
+    .name { font-weight: var(--font-weight-medium); }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .acts { margin-left: auto; display: flex; gap: 6px; }
+    .mini { border: 1px solid var(--color-primary); color: var(--color-primary); background: none; border-radius: var(--radius-full); padding: 4px 10px; font-size: var(--font-size-xs); }
+    .mini.ghost { border-color: var(--color-border); color: var(--color-text-secondary); }
+    .card.flex { display: flex; }
+    .tab-bar { position: static; transform: none; }
+    .gain b { color: var(--color-primary); font-size: var(--font-size-lg); }
+  </style>
+</head>
+<body>
+  <!-- 每天使用的主页面：标记完成、结算资源（BR-02）、休息日跳过或延后（BR-05）。漏做没有任何惩罚（BR-03、BR-04）。 -->
+  <div class="phone-frame" style="padding-bottom:24px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="javascript:history.back()">‹ 返回</a>
+      <span class="nav-bar__title">今天</span>
+      <span class="nav-bar__action" data-toast="新建习惯、待办或反思（示意）">＋ 新建</span>
+    </div>
+
+    <div class="res-bar">
+      <div class="top">
+        <div class="hero-avatar">🧙</div>
+        <div class="xp">
+          <div class="flex flex-between text-sm"><span>英雄 · 等级 3</span><span>120 / 200</span></div>
+          <div class="bar"><i style="width:60%"></i></div>
+        </div>
+      </div>
+      <div class="pockets">
+        <div><span class="text-sm">⚡ 体力</span><br><b>18</b></div>
+        <div><span class="text-sm">💰 金币</span><br><b>240</b></div>
+        <div><span class="text-sm">🔥 最长连续</span><br><b>21 天</b></div>
+      </div>
+    </div>
+
+    <a class="card flex flex-between flex-center" href="streak.html" style="margin-top:var(--spacing-sm)">
+      <div>
+        <div class="name">🔥 连续记录</div>
+        <div class="meta">冻结已装备 2 张 · 今年已暂停 4 天</div>
+      </div>
+      <span class="text-tertiary">›</span>
+    </a>
+
+    <div class="sec">习惯</div>
+    <div class="list">
+      <div class="row">
+        <span class="chk"></span>
+        <div>
+          <div class="name">晨跑</div>
+          <div class="meta">周一到周五 · 🔥 12 天</div>
+        </div>
+        <div class="acts"><button class="mini" id="btn-done-run" data-open="#settle">完成</button></div>
+      </div>
+      <div class="row">
+        <span class="chk"></span>
+        <div>
+          <div class="name">读 20 分钟书</div>
+          <div class="meta">每天 · 🔥 5 天</div>
+        </div>
+        <div class="acts"><button class="mini" data-open="#settle">完成</button></div>
+      </div>
+      <div class="row">
+        <span class="chk"></span>
+        <div>
+          <div class="name">拉伸 10 分钟</div>
+          <div class="meta">周六、周日 · 今天是休息日</div>
+        </div>
+        <div class="acts">
+          <button class="mini ghost" data-toast="已跳过今天（示意）">跳过</button>
+          <button class="mini ghost" data-toast="已延后到明天（示意）">延后</button>
+        </div>
+      </div>
+      <div class="row done">
+        <span class="chk">✓</span>
+        <div>
+          <div class="name">冥想 10 分钟</div>
+          <div class="meta">每天 · 🔥 21 天</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">待办</div>
+    <div class="list">
+      <div class="row">
+        <span class="chk"></span>
+        <div class="flex-1"><div class="name">预约体检</div></div>
+        <div class="acts"><button class="mini" data-open="#settle">完成</button></div>
+      </div>
+    </div>
+
+    <div class="sec">反思</div>
+    <div class="list">
+      <div class="row">
+        <span style="font-size:20px">📝</span>
+        <div class="flex-1">
+          <div class="name">写一条反思</div>
+          <div class="meta">免费档不限数量</div>
+        </div>
+        <div class="acts"><button class="mini ghost" data-toast="打开反思编辑（示意）">写</button></div>
+      </div>
+    </div>
+
+    <a class="card flex flex-between flex-center" href="adventure.html">
+      <div>
+        <div class="name">英雄在家待命</div>
+        <div class="meta">花体力派它出门，一次冒险最长 12 小时</div>
+      </div>
+      <span class="tag tag--primary">派英雄出门 ›</span>
+    </a>
+
+    <!-- 完成结算弹窗：发放体力、经验和金币（BR-02） -->
+    <div class="modal-overlay" id="settle">
+      <div class="modal-content" style="text-align:center">
+        <div style="font-size:40px">🎉</div>
+        <div class="card__title" style="margin-top:8px">完成！</div>
+        <div class="flex flex-center gap-lg gain" style="justify-content:center">
+          <div><div class="text-sm text-secondary">⚡ 体力</div><b>+5</b></div>
+          <div><div class="text-sm text-secondary">✨ 经验</div><b>+10</b></div>
+          <div><div class="text-sm text-secondary">💰 金币</div><b>+3</b></div>
+        </div>
+        <p class="text-secondary text-sm" style="margin:var(--spacing-md) 0">奖励已经发给英雄。哪天没做，也不会扣任何东西。</p>
+        <div class="btn btn--primary" data-close>知道了</div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <a class="tab-bar__item active" href="today.html"><span>📅</span>今天</a>
+      <a class="tab-bar__item" href="hero.html"><span>🧙</span>英雄</a>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

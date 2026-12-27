@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>英雄：装备、宠物与技能 - Levla 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：英雄卡、装备、宠物、技能与市场入口。数值是示意取值，不是原产品的真实数值。 */
+    a { text-decoration: none; color: inherit; }
+    .hero-avatar { width: 88px; height: 88px; border-radius: var(--radius-full); background: var(--color-primary-bg); display: flex; align-items: center; justify-content: center; font-size: 52px; flex: none; }
+    .name { font-weight: var(--font-weight-medium); }
+    /* 卡片内的左右布局；标签栏改成随内容排，整页截图时不会盖住最后一张卡片 */
+    .card.flex { display: flex; }
+    .tab-bar { position: static; transform: none; }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .bar { height: 8px; border-radius: var(--radius-full); background: var(--color-primary-bg); overflow: hidden; margin: 6px 0; }
+    .bar i { display: block; height: 100%; background: var(--color-gold); }
+    .sec { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xs); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .list { margin: 0 var(--spacing-lg); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border-light); }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--color-border-light); }
+    .row:last-child { border-bottom: 0; }
+    .acts { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+    .mini { border: 1px solid var(--color-primary); color: var(--color-primary); background: none; border-radius: var(--radius-full); padding: 4px 10px; font-size: var(--font-size-xs); }
+  </style>
+</head>
+<body>
+  <!-- 用冒险所得养成英雄：换装备、带宠物、升级技能（BR-13、BR-16），交易站入口（BR-25）。会员不加速成长（BR-14）。 -->
+  <div class="phone-frame" style="padding-bottom:24px">
+    <div class="nav-bar">
+      <a class="nav-bar__back" href="javascript:history.back()">‹ 返回</a>
+      <span class="nav-bar__title">英雄</span>
+      <span class="nav-bar__action" data-toast="分享配好装备的英雄（示意）">分享</span>
+    </div>
+
+    <div class="card flex flex-center gap-lg">
+      <div class="hero-avatar">🧙</div>
+      <div class="flex-1">
+        <div class="name text-lg">等级 3</div>
+        <div class="bar"><i style="width:60%"></i></div>
+        <div class="meta">经验 120 / 200 · 💰 金币 240</div>
+      </div>
+    </div>
+
+    <div class="sec">装备</div>
+    <div class="list">
+      <div class="row">
+        <span style="font-size:20px">⚔️</span>
+        <div class="flex-1"><div class="name">铁剑</div><div class="meta">攻击 +3</div></div>
+        <div class="acts"><span class="tag tag--primary">已装备</span></div>
+      </div>
+      <div class="row">
+        <span style="font-size:20px">🛡️</span>
+        <div class="flex-1"><div class="name">木盾</div><div class="meta">防御 +2</div></div>
+        <div class="acts"><span class="tag tag--primary">已装备</span></div>
+      </div>
+      <div class="row">
+        <span style="font-size:20px">🗡️</span>
+        <div class="flex-1"><div class="name">匕首</div><div class="meta">攻击 +2</div></div>
+        <div class="acts"><button class="mini" data-toast="已装备皮盔（示意）">装备</button></div>
+      </div>
+    </div>
+
+    <div class="sec">宠物</div>
+    <div class="list">
+      <div class="row">
+        <span style="font-size:20px">🦆</span>
+        <div class="flex-1">
+          <div class="name">鸭子</div>
+          <div class="bar" style="width:120px"><i style="width:71%"></i></div>
+          <div class="meta">连续使用 7 天后获得 · 还差 2 天</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">技能 · 已解锁 3 / 18 项</div>
+    <div class="list">
+      <div class="row">
+        <span style="font-size:20px">🗡️</span>
+        <div class="flex-1"><div class="name">剑术</div><div class="meta">等级 2</div></div>
+        <div class="acts"><button class="mini" data-toast="已用 50 金币升级剑术（示意）">升级 · 💰 50</button></div>
+      </div>
+      <div class="row">
+        <span style="font-size:20px">🎣</span>
+        <div class="flex-1"><div class="name">钓鱼</div><div class="meta">等级 1</div></div>
+        <div class="acts"><button class="mini" data-toast="已用 30 金币升级钓鱼（示意）">升级 · 💰 30</button></div>
+      </div>
+    </div>
+
+    <div class="sec">更多</div>
+    <div class="list">
+      <div class="row" data-toast="交易站未做原型">
+        <span style="font-size:20px">🏪</span>
+        <div class="flex-1"><div class="name">交易站</div><div class="meta">挂牌与收购 · 635 项道具</div></div>
+        <div class="acts"><span class="text-tertiary">›</span></div>
+      </div>
+      <div class="row" data-toast="副本未做原型">
+        <span style="font-size:20px">🏰</span>
+        <div class="flex-1"><div class="name">副本</div><div class="meta">与技能并列的挑战内容</div></div>
+        <div class="acts"><span class="text-tertiary">›</span></div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <a class="tab-bar__item" href="today.html"><span>📅</span>今天</a>
+      <a class="tab-bar__item active" href="hero.html"><span>🧙</span>英雄</a>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

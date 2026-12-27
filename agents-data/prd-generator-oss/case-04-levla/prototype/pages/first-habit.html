@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>新建第一个习惯 - Levla 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：英雄头像与星期选择。颜色一律取设计令牌，换主色时跟着变。 */
+    a.btn { text-decoration: none; }
+    .hero-avatar { width: 72px; height: 72px; border-radius: var(--radius-full); background: var(--color-primary-bg); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+    .days { display: flex; gap: 8px; }
+    .day { flex: 1; height: 44px; border-radius: var(--radius-full); border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+    .day.on { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-white); font-weight: var(--font-weight-semibold); }
+  </style>
+</head>
+<body>
+  <!-- 新手引导第 1 步：设置第一个习惯（BR-01）。未选中的星期是休息日，可以跳过或延后（BR-05）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <span class="nav-bar__title">Levla</span>
+      <span class="tag tag--primary">第 1 步 · 共 3 步</span>
+    </div>
+
+    <div style="padding:24px 16px 0;text-align:center">
+      <div class="hero-avatar" style="margin:0 auto var(--spacing-md)">🧙</div>
+      <div class="page-title">先设一个你想坚持的习惯</div>
+      <p class="text-secondary text-sm" style="line-height:var(--line-height-loose)">做完现实里的事，英雄才有体力出门冒险。漏做也不会损失任何东西。</p>
+    </div>
+
+    <div class="card">
+      <div class="card__title">这个习惯叫什么</div>
+      <input class="input" value="晨跑" aria-label="习惯名称">
+    </div>
+
+    <div class="card">
+      <div class="card__title">哪几天要做</div>
+      <div class="days">
+        <div class="day on">一</div>
+        <div class="day on">二</div>
+        <div class="day on">三</div>
+        <div class="day on">四</div>
+        <div class="day on">五</div>
+        <div class="day">六</div>
+        <div class="day">日</div>
+      </div>
+      <p class="text-secondary text-sm" style="margin-top:var(--spacing-md)">没选中的日子是休息日，那天可以跳过或延后。</p>
+    </div>
+
+    <div style="padding:0 var(--spacing-lg)">
+      <a class="btn btn--primary" href="first-battle.html">开始第一场战斗</a>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>任务列表 - Habitica 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：角色状态条、三类任务列表、完成结算与设置弹窗、新的一天扣血横幅（?s=damage）。数值是示意取值。 */
+    a.btn { text-decoration: none; }
+    .hero-avatar { width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-primary-light); display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+    .status { background: var(--color-primary); color: var(--color-text-white); padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg); }
+    .status .top { display: flex; align-items: center; gap: var(--spacing-md); }
+    .bars { flex: 1; }
+    .meter { display: flex; align-items: center; gap: 8px; font-size: var(--font-size-xs); margin-top: 4px; }
+    .meter .bar { flex: 1; height: 8px; border-radius: var(--radius-full); background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+    .meter .bar i { display: block; height: 100%; }
+    .hp i { background: var(--color-error); }
+    .xp i { background: var(--color-gold); }
+    .pockets { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-md); }
+    .pockets b { font-size: var(--font-size-lg); }
+    .banner { margin: var(--spacing-md) var(--spacing-lg) 0; padding: var(--spacing-md); border-radius: var(--radius-md); background: var(--color-primary-bg); display: flex; align-items: center; gap: var(--spacing-md); }
+    .sec { padding: var(--spacing-md) var(--spacing-lg) var(--spacing-xs); color: var(--color-text-secondary); font-size: var(--font-size-sm); }
+    .list { margin: 0 var(--spacing-lg); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-elevated); border: 1px solid var(--color-border-light); }
+    .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--color-border-light); }
+    .row:last-child { border-bottom: 0; }
+    .name { font-weight: var(--font-weight-medium); }
+    .meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); margin-top: 2px; }
+    .acts { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+    .mini { border: 1px solid var(--color-primary); color: var(--color-primary); background: none; border-radius: var(--radius-full); padding: 4px 10px; font-size: var(--font-size-xs); }
+    .chk { width: 28px; height: 28px; border-radius: var(--radius-md); border: 2px solid var(--color-primary); color: var(--color-primary); background: none; font-size: 14px; flex: none; padding: 0; }
+    .row.done .chk { background: var(--color-primary); color: var(--color-text-white); }
+    .row.done .name { text-decoration: line-through; color: var(--color-text-tertiary); }
+    .sign { width: 28px; height: 28px; border-radius: var(--radius-full); border: 2px solid var(--color-primary); color: var(--color-primary); background: none; font-weight: var(--font-weight-bold); padding: 0; }
+    .sign.neg { border-color: var(--color-error); color: var(--color-error); }
+    .gain b { color: var(--color-primary); font-size: var(--font-size-lg); }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-md); }
+    .toggle { width: 48px; height: 28px; border-radius: var(--radius-full); background: var(--color-border); position: relative; flex: none; }
+    .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: var(--radius-full); background: var(--color-bg-elevated); }
+  </style>
+</head>
+<body>
+  <!-- 每天使用：勾选完成任务，结算经验、金币和随机掉落（BR-05、BR-06）；漏做每日任务扣血（BR-07）；设置里有“暂停伤害”（BR-08）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <span style="width:48px"></span>
+      <span class="nav-bar__title">任务</span>
+      <span class="nav-bar__action" id="btn-settings" data-open="#pause">设置</span>
+    </div>
+
+    <div class="status">
+      <div class="top">
+        <div class="hero-avatar">🦸</div>
+        <div class="bars">
+          <div class="flex flex-between text-sm">
+            <span>等级 5</span>
+            <span data-state-not="damage">血量 42 / 50</span>
+            <span class="hidden" data-state="damage">血量 34 / 50</span>
+          </div>
+          <div class="meter hp">
+            <span>❤️</span>
+            <div class="bar" data-state-not="damage"><i style="width:84%"></i></div>
+            <div class="bar hidden" data-state="damage"><i style="width:68%"></i></div>
+          </div>
+          <div class="meter xp"><span>✨</span><div class="bar"><i style="width:33%"></i></div></div>
+        </div>
+      </div>
+      <div class="pockets">
+        <div><span class="text-sm">💰 金币</span><br><b>120</b></div>
+        <div><span class="text-sm">✨ 经验</span><br><b>20 / 60</b></div>
+      </div>
+    </div>
+
+    <!-- 新的一天：漏做的每日任务扣血（?s=damage） -->
+    <div class="banner hidden" data-state="damage">
+      <span style="font-size:24px">🌙</span>
+      <div class="flex-1">
+        <div class="name">新的一天</div>
+        <div class="meta">昨天有 2 项每日任务没做，血量 −8</div>
+      </div>
+      <button class="mini" data-go="tasks.html">知道了</button>
+    </div>
+
+    <div class="sec">习惯</div>
+    <div class="list">
+      <div class="row">
+        <div class="flex-1"><div class="name">喝水</div><div class="meta">好习惯 · 做了加分</div></div>
+        <div class="acts"><button class="sign" data-open="#reward">＋</button></div>
+      </div>
+      <div class="row">
+        <div class="flex-1"><div class="name">睡前刷手机</div><div class="meta">坏习惯 · 做了扣血</div></div>
+        <div class="acts"><button class="sign neg" data-toast="登记了一次坏习惯，血量 −1（示意）">－</button></div>
+      </div>
+    </div>
+
+    <div class="sec">每日任务</div>
+    <div class="list">
+      <div class="row done">
+        <span class="chk">✓</span>
+        <div class="flex-1"><div class="name">晨跑</div><div class="meta">中等 · 已完成</div></div>
+      </div>
+      <div class="row">
+        <button class="chk" id="btn-check-read" data-open="#reward">✓</button>
+        <div class="flex-1"><div class="name">读 20 分钟书</div><div class="meta">中等 · 未完成</div></div>
+      </div>
+      <div class="row">
+        <button class="chk" data-open="#reward">✓</button>
+        <div class="flex-1"><div class="name">写日记</div><div class="meta">简单 · 未完成</div></div>
+      </div>
+    </div>
+
+    <div class="sec">待办</div>
+    <div class="list">
+      <div class="row">
+        <button class="chk" data-open="#reward">✓</button>
+        <div class="flex-1"><div class="name">预约体检</div></div>
+      </div>
+    </div>
+
+    <div style="padding:var(--spacing-md) var(--spacing-lg) 0">
+      <a class="btn btn--secondary" href="task-setup.html">＋ 新建任务</a>
+    </div>
+
+    <!-- 完成结算弹窗：经验、金币与随机掉落（BR-05、BR-06） -->
+    <div class="modal-overlay" id="reward">
+      <div class="modal-content" style="text-align:center">
+        <div style="font-size:40px">🎉</div>
+        <div class="card__title" style="margin-top:8px">完成！</div>
+        <div class="flex flex-center gap-lg gain" style="justify-content:center">
+          <div><div class="text-sm text-secondary">✨ 经验</div><b>+5</b></div>
+          <div><div class="text-sm text-secondary">💰 金币</div><b>+2</b></div>
+        </div>
+        <div class="tag tag--primary" style="margin-top:12px">掉落：🥚 蛋 ×1</div>
+        <p class="text-secondary text-sm" style="margin:var(--spacing-md) 0">完成任务时有几率随机掉落物品。</p>
+        <div class="btn btn--primary" data-close>知道了</div>
+      </div>
+    </div>
+
+    <!-- 设置里的“暂停伤害”：唯一的缓冲手段（BR-08、BR-11） -->
+    <div class="modal-overlay" id="pause">
+      <div class="modal-content">
+        <div class="card__title">设置</div>
+        <div class="switch-row">
+          <div>
+            <div class="name">暂停伤害</div>
+            <div class="meta" style="margin-top:4px">按下后，漏做每日任务不扣血</div>
+          </div>
+          <div class="toggle" data-toast="已开启暂停伤害（示意）"></div>
+        </div>
+        <p class="text-secondary text-sm" style="margin-top:var(--spacing-md);line-height:var(--line-height-loose)">官方机制里只有这一种缓冲手段，没有“连续记录冻结”这类道具。</p>
+        <div class="btn btn--primary" data-close style="margin-top:var(--spacing-lg)">关闭</div>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "scope": "3.0",
+  "title": "3.0 整体页面流转：从定义任务到死亡结算",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "label": "打开应用",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "task-setup",
+      "screen": "task-setup",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "tasks",
+      "screen": "tasks",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "death",
+      "screen": "death",
+      "col": 3,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "start",
+      "t": "task-setup",
+      "label": "首次打开应用",
+      "kind": "normal"
+    },
+    {
+      "f": "task-setup",
+      "t": "tasks",
+      "label": "点“添加任务”",
+      "kind": "normal",
+      "fo": -38,
+      "to": -38
+    },
+    {
+      "f": "tasks",
+      "t": "task-setup",
+      "label": "点“新建任务”",
+      "kind": "back",
+      "fs": "b",
+      "ts": "b",
+      "fo": 38,
+      "to": 38,
+      "route": "under"
+    },
+    {
+      "f": "death",
+      "t": "tasks",
+      "label": "点“重新出发”",
+      "kind": "back",
+      "fs": "t",
+      "ts": "t",
+      "fo": 38,
+      "to": 38,
+      "route": "over"
+    }
+  ]
+}

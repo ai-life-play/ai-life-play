@@ -1,0 +1,52 @@
+{
+  "scope": "3.1",
+  "title": "3.1 第一次使用：页面流转总览",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "label": "打开应用",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "task-setup",
+      "screen": "task-setup",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "tasks",
+      "screen": "tasks",
+      "col": 2,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "start",
+      "t": "task-setup",
+      "label": "首次打开应用",
+      "kind": "normal"
+    },
+    {
+      "f": "task-setup",
+      "t": "tasks",
+      "label": "点“添加任务”",
+      "kind": "normal",
+      "fo": -38,
+      "to": -38
+    },
+    {
+      "f": "tasks",
+      "t": "task-setup",
+      "label": "点“新建任务”",
+      "kind": "back",
+      "fs": "b",
+      "ts": "b",
+      "fo": 38,
+      "to": 38,
+      "route": "under"
+    }
+  ]
+}

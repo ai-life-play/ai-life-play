@@ -1,0 +1,67 @@
+{
+  "scope": "3.2",
+  "title": "3.2 每天使用：页面流转总览",
+  "nodes": [
+    {
+      "id": "task-setup",
+      "screen": "task-setup",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "tasks",
+      "screen": "tasks",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "reward",
+      "screen": "reward",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "damage",
+      "screen": "damage",
+      "col": 1,
+      "row": 1
+    }
+  ],
+  "edges": [
+    {
+      "f": "task-setup",
+      "t": "tasks",
+      "label": "点“添加任务”",
+      "kind": "normal",
+      "fo": -38,
+      "to": -38
+    },
+    {
+      "f": "tasks",
+      "t": "task-setup",
+      "label": "点“新建任务”",
+      "kind": "back",
+      "fs": "b",
+      "ts": "b",
+      "fo": 38,
+      "to": 38,
+      "route": "under"
+    },
+    {
+      "f": "tasks",
+      "t": "reward",
+      "label": "点某一项的勾选",
+      "kind": "popup"
+    },
+    {
+      "f": "damage",
+      "t": "tasks",
+      "label": "点“知道了”",
+      "kind": "back",
+      "fs": "t",
+      "ts": "b",
+      "fo": 40,
+      "to": 40
+    }
+  ]
+}

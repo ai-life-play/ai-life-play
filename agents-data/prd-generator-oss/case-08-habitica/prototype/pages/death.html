@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>血尽死亡与后果 - Habitica 原型</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* 本页专用：血尽死亡后的四项后果清单。数值是示意取值，四项后果出自官网 FAQ。 */
+    a.btn { text-decoration: none; }
+    .loss { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--color-border-light); }
+    .loss:last-of-type { border-bottom: 0; }
+    .loss b { color: var(--color-error); }
+  </style>
+</head>
+<body>
+  <!-- 血尽死亡：降一级、失去该级的属性点、清空金币、失去一件可以买回的装备（BR-10）。 -->
+  <div class="phone-frame" style="padding-bottom:32px">
+    <div class="nav-bar">
+      <span style="width:48px"></span>
+      <span class="nav-bar__title">血尽死亡</span>
+      <span style="width:48px"></span>
+    </div>
+
+    <div class="card" style="text-align:center">
+      <div style="font-size:56px">💀</div>
+      <div class="page-title" style="margin-top:8px">你的角色倒下了</div>
+      <p class="text-secondary text-sm">血量降到了零。损失是有限的，列在下面。</p>
+    </div>
+
+    <div class="card">
+      <div class="card__title">失去了什么</div>
+      <div class="loss"><span>等级</span><b>6 → 5</b></div>
+      <div class="loss"><span>该级的属性点</span><b>−1</b></div>
+      <div class="loss"><span>金币</span><b>120 → 0</b></div>
+      <div class="loss"><span>🛡️ 铁盾</span><b>失去，可买回</b></div>
+    </div>
+
+    <div class="card">
+      <p class="text-sm" style="line-height:var(--line-height-loose)">想避免这一幕，只有一种办法：在设置里按下“暂停伤害”。</p>
+    </div>
+
+    <div style="padding:0 var(--spacing-lg)">
+      <a class="btn btn--primary" href="tasks.html">重新出发</a>
+    </div>
+  </div>
+  <script src="../assets/interaction.js"></script>
+</body>
+</html>

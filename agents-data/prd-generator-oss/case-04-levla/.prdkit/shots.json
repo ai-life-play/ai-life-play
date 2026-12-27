@@ -1,0 +1,90 @@
+{
+  "first-habit": {
+    "file": "first-habit.png",
+    "md5": "adbe553c0a13aa5375796ffa7cc6072d",
+    "bytes": 79023,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:25"
+  },
+  "first-battle": {
+    "file": "first-battle.png",
+    "md5": "cf1ea524787af522b76e5e179d39d0d5",
+    "bytes": 94517,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:26"
+  },
+  "today": {
+    "file": "today.png",
+    "md5": "44d5d93939032bc888bfd63c1e9b5358",
+    "bytes": 113270,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:27"
+  },
+  "settle": {
+    "file": "settle.png",
+    "md5": "e90b136270973143461da5378dcc6902",
+    "bytes": 105623,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:29"
+  },
+  "streak": {
+    "file": "streak.png",
+    "md5": "8fb7cbc68e53b2f569b75869ef6e7bd1",
+    "bytes": 127883,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:31"
+  },
+  "adventure": {
+    "file": "adventure.png",
+    "md5": "7110057e1de2f8ee40898bd4721c0869",
+    "bytes": 84467,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:32"
+  },
+  "adventure-result": {
+    "file": "adventure-result.png",
+    "md5": "3c716834f9ad2eba1d2dc0f53694fd2d",
+    "bytes": 63502,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:34"
+  },
+  "hero": {
+    "file": "hero.png",
+    "md5": "dd76067e40aac2d73da82796be0f50d9",
+    "bytes": 104379,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 08:40:35"
+  }
+}

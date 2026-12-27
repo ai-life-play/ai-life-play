@@ -1,0 +1,51 @@
+{
+  "scope": "3.1",
+  "title": "3.1 第一次打开：页面流转总览",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "label": "打开应用",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "first-habit",
+      "screen": "first-habit",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "first-battle",
+      "screen": "first-battle",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "today",
+      "screen": "today",
+      "col": 3,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "start",
+      "t": "first-habit",
+      "label": "首次打开应用",
+      "kind": "normal"
+    },
+    {
+      "f": "first-habit",
+      "t": "first-battle",
+      "label": "点“开始第一场战斗”",
+      "kind": "normal"
+    },
+    {
+      "f": "first-battle",
+      "t": "today",
+      "label": "点“收下奖励”",
+      "kind": "success"
+    }
+  ]
+}

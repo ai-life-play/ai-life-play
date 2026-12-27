@@ -1,0 +1,93 @@
+{
+  "scope": "3.0",
+  "title": "3.0 整体页面流转：从第一个习惯到养成英雄",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "start",
+      "label": "打开应用",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "first-habit",
+      "screen": "first-habit",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "first-battle",
+      "screen": "first-battle",
+      "col": 2,
+      "row": 0
+    },
+    {
+      "id": "today",
+      "screen": "today",
+      "col": 3,
+      "row": 0
+    },
+    {
+      "id": "adventure",
+      "screen": "adventure",
+      "col": 4,
+      "row": 0
+    },
+    {
+      "id": "adventure-result",
+      "screen": "adventure-result",
+      "col": 5,
+      "row": 0
+    },
+    {
+      "id": "hero",
+      "screen": "hero",
+      "col": 6,
+      "row": 0
+    }
+  ],
+  "edges": [
+    {
+      "f": "start",
+      "t": "first-habit",
+      "label": "首次打开应用",
+      "kind": "normal"
+    },
+    {
+      "f": "first-habit",
+      "t": "first-battle",
+      "label": "点“开始第一场战斗”",
+      "kind": "normal"
+    },
+    {
+      "f": "first-battle",
+      "t": "today",
+      "label": "点“收下奖励”",
+      "kind": "success"
+    },
+    {
+      "f": "today",
+      "t": "adventure",
+      "label": "点“派英雄出门”",
+      "kind": "normal"
+    },
+    {
+      "f": "adventure",
+      "t": "adventure-result",
+      "label": "点“派英雄出门”",
+      "kind": "success"
+    },
+    {
+      "f": "adventure-result",
+      "t": "hero",
+      "label": "点“查看英雄”",
+      "kind": "normal"
+    },
+    {
+      "f": "hero",
+      "t": "today",
+      "label": "点底部“今天”",
+      "kind": "back"
+    }
+  ]
+}

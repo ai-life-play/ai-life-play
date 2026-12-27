@@ -1,0 +1,15 @@
+{
+  "scope": "3.1",
+  "title": "3.1 页面关系总览：记下心情，完成小目标",
+  "nodes": [
+    { "id": "start", "kind": "start", "label": "打开应用", "col": 0, "row": 0 },
+    { "id": "today", "screen": "today", "col": 1, "row": 0 },
+    { "id": "gain", "screen": "gain", "col": 2, "row": 0 },
+    { "id": "adventure", "screen": "adventure", "col": 3, "row": 0 }
+  ],
+  "edges": [
+    { "f": "start", "t": "today", "label": "首次打开应用", "kind": "normal" },
+    { "f": "today", "t": "gain", "label": "点某个小目标", "kind": "popup", "fo": -40, "to": -40 },
+    { "f": "today", "t": "adventure", "label": "点“送小鸟出门”", "kind": "normal", "fo": 40, "to": 40 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "芭芭农场与多多果园",
+  "version": "V1.0",
+  "platform": "h5",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "chapters": [],
+  "screens": []
+}

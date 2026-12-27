@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Game-Anything",
+  "version": "V1.0",
+  "platform": "web",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "chapters": [],
+  "screens": []
+}

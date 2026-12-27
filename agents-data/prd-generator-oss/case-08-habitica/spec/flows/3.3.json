@@ -1,0 +1,42 @@
+{
+  "scope": "3.3",
+  "title": "3.3 血尽死亡：页面流转总览",
+  "nodes": [
+    {
+      "id": "tasks",
+      "screen": "tasks",
+      "col": 0,
+      "row": 0
+    },
+    {
+      "id": "pause",
+      "screen": "pause",
+      "col": 1,
+      "row": 0
+    },
+    {
+      "id": "death",
+      "screen": "death",
+      "col": 0,
+      "row": 1
+    }
+  ],
+  "edges": [
+    {
+      "f": "tasks",
+      "t": "pause",
+      "label": "点“设置”",
+      "kind": "popup"
+    },
+    {
+      "f": "death",
+      "t": "tasks",
+      "label": "点“重新出发”",
+      "kind": "back",
+      "fs": "t",
+      "ts": "b",
+      "fo": 40,
+      "to": 40
+    }
+  ]
+}

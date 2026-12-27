@@ -1,0 +1,68 @@
+{
+  "task-setup": {
+    "file": "task-setup.png",
+    "md5": "1001f798962965daf9694817975ae4aa",
+    "bytes": 96186,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:25"
+  },
+  "tasks": {
+    "file": "tasks.png",
+    "md5": "a9408f1bd92cc654ccd0c9bbbdd4f0b6",
+    "bytes": 73165,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:26"
+  },
+  "reward": {
+    "file": "reward.png",
+    "md5": "3a5787b599ff810861216244a9d5ae4f",
+    "bytes": 82173,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:28"
+  },
+  "damage": {
+    "file": "damage.png",
+    "md5": "8130ae0a43262a94c8f78bc129411a3a",
+    "bytes": 83778,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:29"
+  },
+  "death": {
+    "file": "death.png",
+    "md5": "63c232c79536ec8dd3527c0e9c9f088e",
+    "bytes": 65899,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:31"
+  },
+  "pause": {
+    "file": "pause.png",
+    "md5": "90fd3a2d856f4f18d8c2d2f6dd132dba",
+    "bytes": 83242,
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "time": "2026-12-27 09:01:32"
+  }
+}

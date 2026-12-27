@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "Levla",
+  "version": "V1.0",
+  "platform": "app",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2
+  },
+  "chapters": [
+    {
+      "id": "3.1",
+      "title": "第一次打开：建立第一个习惯并经历第一场战斗"
+    },
+    {
+      "id": "3.2",
+      "title": "每天使用：完成习惯与待办"
+    },
+    {
+      "id": "3.3",
+      "title": "派英雄出门：放置式冒险"
+    },
+    {
+      "id": "3.4",
+      "title": "养成英雄：换装、宠物与技能"
+    },
+    {
+      "id": "3.5",
+      "title": "付费：会员与终身买断"
+    }
+  ],
+  "screens": [
+    {
+      "id": "first-habit",
+      "name": "新建第一个习惯",
+      "kind": "page",
+      "chapter": "3.1",
+      "section": "3.1.3.1",
+      "url": "pages/first-habit.html",
+      "shot": "first-habit.png"
+    },
+    {
+      "id": "first-battle",
+      "name": "第一场战斗与奖励",
+      "kind": "state",
+      "chapter": "3.1",
+      "section": "3.1.3.2",
+      "url": "pages/first-battle.html",
+      "shot": "first-battle.png"
+    },
+    {
+      "id": "today",
+      "name": "今日：习惯与待办",
+      "kind": "page",
+      "chapter": "3.2",
+      "section": "3.2.3.1",
+      "url": "pages/today.html",
+      "shot": "today.png"
+    },
+    {
+      "id": "settle",
+      "name": "完成结算弹窗",
+      "kind": "popup",
+      "chapter": "3.2",
+      "section": "3.2.3.2",
+      "url": "pages/today.html",
+      "actions": [
+        {
+          "click": "#btn-done-run"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "shot": "settle.png",
+      "full_page": false
+    },
+    {
+      "id": "streak",
+      "name": "连续记录保护",
+      "kind": "page",
+      "chapter": "3.2",
+      "section": "3.2.3.3",
+      "url": "pages/streak.html",
+      "shot": "streak.png"
+    },
+    {
+      "id": "adventure",
+      "name": "选择冒险并派英雄出门",
+      "kind": "page",
+      "chapter": "3.3",
+      "section": "3.3.3.1",
+      "url": "pages/adventure.html",
+      "shot": "adventure.png"
+    },
+    {
+      "id": "adventure-result",
+      "name": "冒险归来与战利品",
+      "kind": "state",
+      "chapter": "3.3",
+      "section": "3.3.3.2",
+      "url": "pages/adventure.html?s=result",
+      "shot": "adventure-result.png"
+    },
+    {
+      "id": "hero",
+      "name": "英雄：装备、宠物与技能",
+      "kind": "page",
+      "chapter": "3.4",
+      "section": "3.4.3.1",
+      "url": "pages/hero.html",
+      "shot": "hero.png"
+    }
+  ],
+  "style": {
+    "name": "flat",
+    "accent": "#304354",
+    "source": "扁平是技能在用户未选风格时的缺省；主色取自 Levla 官网页面声明的主题色（meta theme-color），2026-12-27 取得"
+  }
+}
